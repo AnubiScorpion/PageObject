@@ -23,11 +23,17 @@ class MoneyTransferTest {
         var firstCard = DataHelper.getFirstCardInfo();
         var secondCard = DataHelper.getSecondCardInfo();
 
-        var balanceBefore = dashBoardPage.getCardBalance(firstCard);
+        var firstBalanceBefore = dashBoardPage.getCardBalance(firstCard);
+        var secondBalanceBefore = dashBoardPage.getCardBalance(secondCard);
+
         dashBoardPage.selectCardToTransfer(firstCard)
                 .makeTransfer(secondCard, 500);
 
-        assertEquals(balanceBefore + 500, dashBoardPage.getCardBalance(firstCard));
+        var firstBalanceAfter = dashBoardPage.getCardBalance(firstCard);
+        var secondBalanceAfter = dashBoardPage.getCardBalance(secondCard);
+
+        assertEquals(firstBalanceBefore + 500, firstBalanceAfter);
+        assertEquals(secondBalanceBefore - 500, secondBalanceAfter);
     }
 
 }
